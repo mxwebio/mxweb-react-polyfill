@@ -58,6 +58,11 @@ export default [
       "*.config.ts",
       "rollup.config.js",
       "test/**",
+      "examples/**",
+      "react.js",
+      "react.mjs",
+      "react.d.ts",
+      "react-augmentation.d.ts",
     ],
   },
 ];

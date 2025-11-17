@@ -14,4 +14,5 @@
  */
 
 /// <reference path="./react-augmentation.d.ts" />
-export * from 'react';
+import * as React from 'react';
+export = React;
