@@ -1,0 +1,96 @@
+{
+  "name": "@mxweb/react-polyfill",
+  "version": "0.0.1",
+  "description": "React polyfills for modern hooks in older React versions (16.8+)",
+  "keywords": [
+    "react",
+    "polyfill",
+    "hooks",
+    "useSyncExternalStore",
+    "useIsomorphicLayoutEffect",
+    "ssr",
+    "react-18",
+    "typescript"
+  ],
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./react.d.ts",
+      "import": "./react.mjs",
+      "require": "./react.js"
+    }
+  },
+  "license": "MIT",
+  "author": "MXWeb Team <mxwebio@gmail.com>",
+  "homepage": "https://github.com/mxwebio/mxweb-react-polyfill#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mxwebio/mxweb-react-polyfill.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mxwebio/mxweb-react-polyfill/issues"
+  },
+  "sideEffects": [
+    "./react.js",
+    "./react.mjs"
+  ],
+  "files": [
+    "dist",
+    "react.js",
+    "react.mjs",
+    "react.d.ts",
+    "react-augmentation.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "clean": "rimraf dist",
+    "build": "yarn clean && yarn lint && rollup -c",
+    "build:watch": "rollup -c -w",
+    "lint": "eslint \"src/**/*.{ts,tsx}\"",
+    "lint:fix": "eslint \"src/**/*.{ts,tsx}\" --fix",
+    "format": "prettier --write \"src/**/*.{ts,tsx,json,md}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,json,md}\"",
+    "prepublishOnly": "yarn build"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.28.5",
+    "@babel/preset-env": "^7.28.5",
+    "@rollup/plugin-babel": "^6.1.0",
+    "@rollup/plugin-commonjs": "^29.0.0",
+    "@rollup/plugin-node-resolve": "^16.0.3",
+    "@rollup/plugin-terser": "^0.4.4",
+    "@rollup/plugin-typescript": "^12.3.0",
+    "@types/node": "^24.10.1",
+    "@types/react": "16.8.0",
+    "@typescript-eslint/eslint-plugin": "^8.46.4",
+    "@typescript-eslint/parser": "^8.46.4",
+    "eslint": "^9.39.1",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.4",
+    "glob": "^11.0.3",
+    "prettier": "^3.6.2",
+    "react": "16.8.0",
+    "rimraf": "^6.1.0",
+    "rollup": "^4.53.2",
+    "rollup-plugin-dts": "^6.2.3",
+    "tslib": "^2.8.1",
+    "typescript": "^5.9.3"
+  },
+  "peerDependencies": {
+    "react": ">=16.8.0"
+  }
+}
